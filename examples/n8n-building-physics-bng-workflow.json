@@ -1,0 +1,55 @@
+{
+  "name": "Building Physics ISO 6946 U-Value & UK BNG Check (MCP)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://building-physics-bng-mcp.krisfal-tools.workers.dev/mcp",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer sg_live_YOUR_SETTLEGRID_API_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"calculate_iso6946_u_value\",\n    \"arguments\": {\n      \"elementType\": \"external_wall\",\n      \"layers\": [\n        { \"name\": \"Plasterboard\", \"materialCode\": \"PLASTERBOARD_GYPSUM\", \"thicknessMm\": 12.5 },\n        { \"name\": \"Aerated Block\", \"materialCode\": \"AERATED_CONCRETE_BLOCK\", \"thicknessMm\": 100 },\n        { \"name\": \"PIR Insulation\", \"materialCode\": \"PIR_FOAM_BOARD\", \"thicknessMm\": 100 },\n        { \"name\": \"Cavity 50mm\", \"materialCode\": \"AIR_CAVITY_UNVENTILATED_50MM\" },\n        { \"name\": \"Brick Outer Leaf\", \"materialCode\": \"BRICK_OUTER_LEAF\", \"thicknessMm\": 102.5 }\n      ]\n    }\n  }\n}"
+      },
+      "id": "mcp-uvalue-call",
+      "name": "Calculate EN ISO 6946 U-Value",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Calculate EN ISO 6946 U-Value",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {}
+}

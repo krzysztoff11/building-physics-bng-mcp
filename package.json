@@ -1,0 +1,25 @@
+{
+  "name": "building-physics-bng-mcp",
+  "version": "1.0.0",
+  "description": "Deterministic Building Physics & UK Biodiversity Net Gain (BNG) MCP Server (EN ISO 6946 U-values & fRsi, UK Statutory BNG Metric 4.0, MCS MIS 3005-D / BS EN 12831 Heat Pump Sizing, UK Part L 2021 Compliance, EN ISO 13788 Dew Point & Mould Risk). Zero-PII, edge-ready on Cloudflare Workers with SettleGrid per-call monetization.",
+  "type": "module",
+  "license": "MIT",
+  "author": "KRIS FAL LTD <krzysztoff11.kf@gmail.com>",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@settlegrid/mcp": "^0.3.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260417.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.4",
+    "wrangler": "^4.83.0"
+  }
+}

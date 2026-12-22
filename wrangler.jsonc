@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "building-physics-bng-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "SETTLEGRID_TOOL_SLUG": "building-physics-bng-mcp",
+    "SETTLEGRID_API_URL": "https://settlegrid.ai",
+    "SETTLEGRID_ENFORCE_BILLING": "true"
+  }
+}
